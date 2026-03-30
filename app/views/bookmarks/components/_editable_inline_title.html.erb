@@ -1,0 +1,51 @@
+<!-- Editable Inline Title -->
+<% index = local_assigns.fetch(:index, nil) %>
+<div class="d-flex align-items-start gap-2 min-w-0 w-100">
+  <% if index %>
+    <span class="bookmark-position-label flex-shrink-0 text-muted fw-semibold user-select-none" aria-hidden="true"><%= index %>.</span>
+  <% end %>
+  <div
+    class="flex-grow-1 min-w-0"
+    data-controller="bookmark-title"
+    data-bookmark-title-url-value="<%= bookmark_path(bookmark) %>"
+  >
+    <!-- 1. View mode -->
+    <div
+      data-bookmark-title-target="view"
+      class="d-flex align-items-center gap-1 flex-grow-1 min-w-0 overflow-hidden"
+    >
+      <%= link_to bookmark.bookmarkable, class: "text-decoration-none d-block min-w-0 text-truncate" do %>
+        <span data-bookmark-title-target="titleText"><%= bookmark.display_name %></span>
+      <% end %>
+      <button
+        type="button"
+        class="btn btn-link text-muted p-0 flex-shrink-0"
+        data-action="bookmark-title#edit"
+        aria-label="Edit bookmark name"
+      >
+        <i class="bi bi-pencil-square fs-5 text-muted"></i>
+      </button>
+    </div>
+
+    <!-- 2. Editor mode -->
+    <div data-bookmark-title-target="editor" class="d-none flex-grow-1 min-w-0 w-100">
+      <label class="form-label visually-hidden" for="bookmark-name-<%= bookmark.id %>">
+        Bookmark name
+      </label>
+      <input
+        type="text"
+        id="bookmark-name-<%= bookmark.id %>"
+        class="form-control form-control-sm w-100 min-w-0 mw-100"
+        data-bookmark-title-target="input"
+        data-action="keydown->bookmark-title#keydown blur->bookmark-title#save"
+        placeholder="<%= bookmark.bookmarkable.title %>"
+        value="<%= bookmark.name %>"
+        autocomplete="off"
+      />
+      <div
+        class="invalid-feedback d-block mt-1 d-none"
+        data-bookmark-title-target="error"
+      ></div>
+    </div>
+  </div>
+</div>

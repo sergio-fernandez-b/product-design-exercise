@@ -1,0 +1,30 @@
+<!-- My Bookmarks -->
+<!-- Note: This page serves as a centralized management interface
+            where bookmarks are displayed according to the user's
+            persisted sort order. It supports manual reordering,
+            inline title editing for rapid personalization, and
+            one-click removal to maintain list hygiene. -->
+
+<div class="d-flex align-items-center gap-2 mb-4">
+  <h1 class="mb-0">My Bookmarks</h1>
+  <small class="text-muted">(<%= @bookmarks.count %> saved)</small>
+</div>
+
+<% if @bookmarks.empty? %>
+  <!-- Empty State: No Bookmarks -->
+  <p class="card-text text-muted mb-0">You haven't bookmarked any posts yet.</p>
+<% else %>
+  <p class="text-muted mb-4">Bookmarks ordered by user's preferences (new bookmarks are added at the end of the list):</p>
+
+  <!-- Sortable List of Bookmarks -->
+  <div
+    class="row g-4"
+    data-controller="sortable"
+    data-sortable-url-value="<%= reorder_bookmarks_path %>"
+  >
+    <% @bookmarks.each_with_index do |bookmark, i| %>
+      <%= render "bookmarks/bookmark_card", bookmark: bookmark, index: i + 1 %>
+    <% end %>
+  </div>
+  <!-- End of Sortable List -->
+<% end %>

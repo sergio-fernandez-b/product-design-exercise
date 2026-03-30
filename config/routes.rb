@@ -14,4 +14,8 @@ Rails.application.routes.draw do
   resources :posts do
     resource :bookmark, only: [ :create, :destroy ], module: :posts
   end
+
+  resources :bookmarks, only: [ :index, :update, :destroy ] do
+    patch :reorder, on: :collection
+  end
 end

@@ -1,0 +1,6 @@
+<!-- Remove Bookmark Button -->
+<%= button_to bookmark, method: :delete, class: "btn btn-link text-muted p-0 bookmark-remove-btn",
+  "aria-label": "Remove bookmark #{bookmark.display_name}",
+  data: { turbo_confirm: "Are you sure you want to remove this bookmark?" } do %>
+  [Remove]
+<% end %>
